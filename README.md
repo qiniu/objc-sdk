@@ -14,7 +14,7 @@
 通过 CocoaPods
 
 ```ruby
-pod "Qiniu", "~> 8.9.2" 
+pod "Qiniu", "~> 8.9.3"
 ```
 
 通过 Swift Package Manager (Xcode 11+)
@@ -26,7 +26,7 @@ File -> Swift Packages -> Add Package Dependency，输入库链接，选择相�
 库对接:
 let package = Package(
     dependencies: [
-        .package(url: "https://github.com/qiniu/objc-sdk", from: "8.9.2")
+        .package(url: "https://github.com/qiniu/objc-sdk", from: "8.9.3")
     ],
     // ...
 )
@@ -102,6 +102,12 @@ let package = Package(
 ```
 
 建议 QNUploadManager 创建一次重复使用, 或者使用单例方式创建.
+
+### 请求超时
+
+`timeoutInterval` 默认值为 90 秒。CFNetwork（苹果底层网络框架）在观察到请求体写入进度、收到完整响应头或实际读到响应体数据时更新最后活动时间。定时器每 0.3 秒检查一次。如果距最后一次活动已达到 `timeoutInterval`，当次检查就关闭请求流并返回 `NSURLErrorTimedOut`（错误码 `-1001`），随后按现有策略重试或结束上传。
+
+该计时依赖工作线程运行循环正常调度，且无法识别底层发送缓冲区的排空进展；缓冲区仍在传输但请求流没有新进度时，可能提前超时。它不代表服务端已接收或完成上传，最终结果应以完成回调为准。
 
 ## 测试
 

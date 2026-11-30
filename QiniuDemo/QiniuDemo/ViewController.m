@@ -72,7 +72,7 @@ typedef NS_ENUM(NSInteger, UploadState){
         NSString *path = [[NSBundle mainBundle] pathForResource:@"UploadResource.dmg" ofType:nil];
         path = [[NSBundle mainBundle] pathForResource:@"image.png" ofType:nil];
         path = [[NSBundle mainBundle] pathForResource:@"image.jpg" ofType:nil];
-        path = [[NSBundle mainBundle] pathForResource:@"UploadResource_14M.zip" ofType:nil];
+        path = [[NSBundle mainBundle] pathForResource:@"UploadResource_48M.zip" ofType:nil];
 //        path = [[NSBundle mainBundle] pathForResource:@"UploadResource_9M.zip" ofType:nil];
 //        path = [[NSBundle mainBundle] pathForResource:@"UploadResource_49M.zip" ofType:nil];
 //        path = [[NSBundle mainBundle] pathForResource:@"UploadResource_1G.zip" ofType:nil];
@@ -141,7 +141,6 @@ typedef NS_ENUM(NSInteger, UploadState){
     NSString *key = [NSString stringWithFormat:@"iOS_Demo_%@", [NSDate date]];
     key = @"iOS-Test";
     self.token = YourToken;
-    self.token = @"5cJEzNSnh3PjOHZR_E0u1HCkXw4Bw1ZSuWQI9ufz:-ul1AJ8Fvpc7WhtpVT91Pvdfreo=:eyJzY29wZSI6InpvbmUwLXNwYWNlIiwiZGVhZGxpbmUiOjM0MzM3NDYyNTl9";
     
     
     QNConfiguration *configuration = [QNConfiguration buildV2:^(QNConfigurationBuilder *builder) {
@@ -186,7 +185,7 @@ typedef NS_ENUM(NSInteger, UploadState){
 //
 //        [weakSelf changeUploadState:UploadStatePrepare];
 //        [weakSelf alertMessage:info.message];
-//        
+//
 //        if (complete) {
 //            complete();
 //        }
@@ -242,7 +241,7 @@ typedef NS_ENUM(NSInteger, UploadState){
 
         [weakSelf changeUploadState:UploadStatePrepare];
         [weakSelf alertMessage:info.message];
-        
+
     } option:uploadOption];
     
     
