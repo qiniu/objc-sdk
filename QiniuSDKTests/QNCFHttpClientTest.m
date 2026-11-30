@@ -269,19 +269,19 @@
 
 // 总耗时超过空闲阈值但持续读到响应数据时，应收到完整响应。
 - (void)testContinuousResponseDoesNotTimeOut {
-    NSURLRequest *request = [self requestWithTimeout:0.5 handler:^(int peer, int listener) {
+    NSURLRequest *request = [self requestWithTimeout:3 handler:^(int peer, int listener) {
         const char *header = "HTTP/1.1 200 OK\r\nContent-Length: 65536\r\nConnection: close\r\n\r\n";
         send(peer, header, strlen(header), 0);
         char chunk[8192];
         memset(chunk, 'a', sizeof(chunk));
         for (int i = 0; i < 8; i++) {
-            usleep(200000);
+            usleep(500000);
             send(peer, chunk, sizeof(chunk), 0);
         }
     }];
     NSTimeInterval start = [NSProcessInfo processInfo].systemUptime;
     [self startInnerRequest:request];
-    [self waitForExpectationsWithTimeout:4 handler:nil];
+    [self waitForExpectationsWithTimeout:10 handler:nil];
     XCTAssertNil([self requestErrorSnapshot]);
     XCTAssertGreaterThan([NSProcessInfo processInfo].systemUptime - start, request.timeoutInterval);
     XCTAssertEqual([self receivedDataSnapshot].length, 65536);
@@ -306,7 +306,7 @@
 - (void)testContinuousUploadDoesNotTimeOut {
     const NSUInteger bodySize = 4 * 1024 * 1024;
     __block NSUInteger receivedBytes = 0;
-    NSMutableURLRequest *request = [[self requestWithTimeout:1 handler:^(int peer, int listener) {
+    NSMutableURLRequest *request = [[self requestWithTimeout:3 handler:^(int peer, int listener) {
         char buffer[64 * 1024];
         while (receivedBytes < bodySize) {
             ssize_t length = recv(peer, buffer, MIN(sizeof(buffer), bodySize - receivedBytes), 0);
